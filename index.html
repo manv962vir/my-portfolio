@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manvir Singh — IT Graduate, MERN Developer &amp; Video Editor</title>
+  <meta name="description" content="Portfolio of Manvir Singh — B.C.A. graduate &amp; M.C.A. candidate skilled in Python, HTML/CSS, MERN web development, and video editing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    section.hero {
+      position: relative;
+      height: 100vh;
+      min-height: 660px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    canvas#dots {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    div.copy {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      top: 24.5%;
+      transform: translateX(-50%);
+      text-align: center;
+      width: min(92vw, 720px);
+    }
+
+    div.copy h1 {
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1.04;
+      font-size: clamp(38px, 3.75vw, 68px);
+      color: var(--ink);
+    }
+
+    div.copy h1 span.line-mute {
+      display: block;
+      color: var(--mute);
+    }
+
+    div.copy p {
+      margin: 20px auto 0;
+      max-width: 360px;
+      color: var(--sub);
+      font-size: clamp(13px, 1.02vw, 15.5px);
+      line-height: 1.4;
+    }
+
+    div.copy .cta {
+      margin-top: clamp(34px, 3.6vw, 52px);
+    }
+
+    div.logos {
+      position: absolute;
+      z-index: 3;
+      bottom: clamp(28px, 6vh, 64px);
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: clamp(26px, 4.6vw, 66px);
+      padding: 0 16px;
+      color: #8d8d8d;
+      font-size: clamp(14px, 1.18vw, 17px);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .logo-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.2s ease;
+    }
+
+    .logo-item:hover {
+      color: var(--ink);
+    }
+
+    .logo-item svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .about-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-size: 16px;
+      color: #3a3a3a;
+      line-height: 1.65;
+    }
+
+    .about-copy strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .quick-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+      font-weight: 500;
+      align-items: center;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .metric-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .metric-val {
+      display: block;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .metric-label {
+      display: block;
+      font-size: 13px;
+      color: var(--sub);
+      margin-top: 4px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      div.copy {
+        top: 20%;
+      }
+
+      div.logos {
+        gap: 14px 24px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Full-Viewport Dot-Matrix Hands Hero -->
+  <section class="hero" id="top">
+    <canvas id="dots" aria-hidden="true"></canvas>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html" class="brand">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+          <path d="M1 18V0h3.5L9 9.2 13.5 0H17v18h-3.5V6.6L9.7 13.8H8.3L4.5 6.6V18z" />
+        </svg>
+        <span>Manvir Singh</span>
+      </a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="projects.html" class="nav-link">Projects</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="hire.html" class="nav-pill">Hire Me</a>
+    </nav>
+
+    <div class="copy">
+      <h1>
+        <span class="line-mute">Manvir Singh</span>
+      </h1>
+      <p>IT &amp; Computer Applications Graduate.</p>
+      <div class="cta">
+        <a href="projects.html">Explore Projects</a>
+      </div>
+    </div>
+
+    <div class="logos" aria-label="Core technical and creative skills">
+      <a href="#skills" class="logo-item">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 15c0-7 5-12 14-12-1 9-6 14-13 13l-1 2-2-1z" /></svg>
+        <span>Python</span>
+      </a>
+      <a href="#skills" class="logo-item">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1l8 4.5v9L10 19l-8-4.5v-9zM10 6l-4 2.3v4.4L10 15l4-2.3V8.3z" /></svg>
+        <span>React</span>
+      </a>
+      <a href="#skills" class="logo-item">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 5q4.5-3 9 0t9 0v3q-4.5 3-9 0t-9 0zm0 7q4.5-3 9 0t9 0v3q-4.5 3-9 0t-9 0z" /></svg>
+        <span>HTML &amp; CSS</span>
+      </a>
+      <a href="#skills" class="logo-item">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1a9 9 0 110 18 9 9 0 010-18zm0 3a6 6 0 100 12 6 6 0 000-12zm0 3a3 3 0 110 6 3 3 0 010-6z" /></svg>
+        <span>MERN Stack</span>
+      </a>
+      <a href="#skills" class="logo-item">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 17L7 6l3 5 3-7 6 13z" /></svg>
+        <span>Video Editing</span>
+      </a>
+      <a href="#skills" class="logo-item">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1l9 4-9 4-9-4zm-9 8l9 4 9-4v3l-9 4-9-4zm0 5l9 4 9-4v2l-9 4-9-4z" /></svg>
+        <span>MS Office</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- About Summary -->
+  <section class="band" id="about">
+    <div class="container">
+      <div class="band-head">
+        <div>
+          <span class="kicker">About</span>
+          <h2>IT Graduate &amp; Problem Solver.</h2>
+        </div>
+        <a href="about.html" class="btn-outline">Read Full Profile &rarr;</a>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>
+            Hi, I&apos;m <strong>Manvir Singh</strong> from SAS Nagar (Mohali), Punjab—a Bachelor of Computer Applications (B.C.A.) graduate currently pursuing my Master of Computer Applications (M.C.A.) at S.G.G.S.W.U. College, Fatehgarh Sahib.
+          </p>
+          <p>
+            I work across Python, HTML/CSS, MERN web development, Microsoft Office, and video editing—backed by strong communication, teamwork, and coordination skills gained across customer service, staff training, recruitment, sales, and operations.
+          </p>
+          <div class="quick-socials" aria-label="Profile hyperlinks">
+            <a href="resume.html" class="card-btn">View Full Resume &rarr;</a>
+            <a href="about.html" class="btn-outline">Education &amp; Strengths</a>
+            <a href="mailto:Manvirsaniar058@gmail.com" class="secondary-link">Manvirsaniar058@gmail.com &nearr;</a>
+            <a href="https://github.com/manv962vir" target="_blank" rel="noopener noreferrer" class="secondary-link">github.com/manv962vir &nearr;</a>
+            <a href="tel:+918195064609" class="secondary-link">+91 8195064609</a>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric-card">
+            <span class="metric-val">M.C.A.</span>
+            <span class="metric-label">June 2025 &ndash; Present</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val">B.C.A.</span>
+            <span class="metric-label">Graduated June 2025</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val">Mohali</span>
+            <span class="metric-label">Punjab, India</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val">Open</span>
+            <span class="metric-label">Entry-Level &amp; Freelance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills & Strengths Summary -->
+  <section class="band" id="skills">
+    <div class="container">
+      <div class="band-head">
+        <div>
+          <span class="kicker">Capabilities</span>
+          <h2>Technical &amp; Creative Toolkit.</h2>
+        </div>
+        <a href="about.html#strengths" class="btn-outline">View Key Strengths &rarr;</a>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Programming, Web &amp; Data</h3>
+          <p>Python logic, data handling, HTML/CSS responsive pages, and MERN web development.</p>
+          <ul class="pill-row">
+            <li>Python</li>
+            <li>Database Fundamentals</li>
+            <li>HTML5 &amp; CSS3</li>
+            <li>MERN Stack</li>
+            <li>Data Handling</li>
+            <li>Troubleshooting</li>
+          </ul>
+          <div class="card-actions">
+            <a href="projects.html" class="card-btn">View Tech Projects &rarr;</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>MS Office, Operations &amp; Video</h3>
+          <p>Document preparation, spreadsheet management, presentations, team coordination, and video editing.</p>
+          <ul class="pill-row">
+            <li>Microsoft Word &amp; Excel</li>
+            <li>PowerPoint &amp; Reports</li>
+            <li>Data Management</li>
+            <li>Video Editing &amp; Reels</li>
+            <li>Team Coordination</li>
+            <li>Customer Focus</li>
+          </ul>
+          <div class="card-actions">
+            <a href="contact.html#services" class="card-btn">View Services &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Us -->
+  <section class="band" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <span class="kicker">Contact Us</span>
+        <h2 class="section-title">Get in touch with Manvir Singh.</h2>
+        <p style="margin-top:14px;color:var(--sub);font-size:15px;">
+          Open to entry-level IT, software, web development, database, technical support, business operations roles, and freelance projects.
+        </p>
+
+        <div class="hero-btn-row">
+          <a href="contact.html" class="btn-outline">Open Contact &amp; Services &rarr;</a>
+          <a href="hire.html" class="btn-outline">Open Hire Form &rarr;</a>
+        </div>
+
+        <ul class="contact-list">
+          <li>
+            <span>Email</span>
+            <a href="mailto:Manvirsaniar058@gmail.com">Manvirsaniar058@gmail.com</a>
+          </li>
+          <li>
+            <span>GitHub</span>
+            <a href="https://github.com/manv962vir" target="_blank" rel="noopener noreferrer">github.com/manv962vir &nearr;</a>
+          </li>
+          <li>
+            <span>Phone</span>
+            <a href="tel:+918195064609">+91 8195064609</a>
+          </li>
+          <li>
+            <span>WhatsApp</span>
+            <a href="https://wa.me/918195064609" target="_blank" rel="noopener noreferrer">Chat on WhatsApp &nearr;</a>
+          </li>
+          <li>
+            <span>Location</span>
+            <a href="about.html">Vill-Grangan, SAS Nagar (Mohali), Punjab</a>
+          </li>
+          <li>
+            <span>Resume</span>
+            <a href="resume.html">View Printable Resume &rarr;</a>
+          </li>
+        </ul>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="field">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Alex Morgan" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="alex@example.com" required />
+        </div>
+
+        <div class="field">
+          <label for="service">Opportunity / Project Type</label>
+          <select id="service" name="service">
+            <option value="Entry-Level IT / Software Role">Entry-Level IT / Software Role</option>
+            <option value="Web Development (HTML/CSS/MERN)">Web Development (HTML/CSS/MERN)</option>
+            <option value="Data Handling / IT Operations">Data Handling / IT Operations</option>
+            <option value="Video Editing / Reels">Video Editing / Reels</option>
+            <option value="General Inquiry">General Inquiry</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Share role details, timeline, or project goals..." required></textarea>
+        </div>
+
+        <div class="cta form-submit">
+          <button type="submit">Send Message</button>
+        </div>
+
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Manvir Singh</span>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+        <a href="resume.html">Resume</a>
+        <a href="hire.html">Hire Me</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const SHEET_URL =
+        "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261030_025250_100df7b8-31fd-4614-aa4a-c1b7d5b6b273.png&w=1600&q=85";
+
+      const SRC = {
+        LA: [0, 0.06, 0.47, 0.4],
+        RA: [0.53, 0.06, 0.47, 0.4],
+        LB: [0, 0.55, 0.47, 0.4],
+        RB: [0.53, 0.55, 0.47, 0.4],
+      };
+
+      const LOOP = 20;
+      const LEVELS = [0, 0.26, 0.52, 0.78, 1];
+
+      const hero = document.querySelector("section.hero");
+      const canvas = document.getElementById("dots");
+      const ctx = canvas.getContext("2d");
+
+      const fA = document.createElement("canvas");
+      const fB = document.createElement("canvas");
+      const ctxA = fA.getContext("2d", { willReadFrequently: true });
+      const ctxB = fB.getContext("2d", { willReadFrequently: true });
+
+      const tiles = {};
+      let ready = false;
+
+      let W = 0;
+      let H = 0;
+      let DPR = 1;
+      let step = 7;
+      let rowStep = 14.35;
+      let cols = 0;
+      let rows = 0;
+      let R = 3.2;
+      let seeds = new Float32Array(0);
+
+      function clamp(v, lo, hi) {
+        return v < lo ? lo : v > hi ? hi : v;
+      }
+
+      function fract(x) {
+        return x - Math.floor(x);
+      }
+
+      function hash(a, b) {
+        return fract(Math.sin(a * 127.1 + b * 311.7) * 43758.5453);
+      }
+
+      function smooth(a, b, x) {
+        const u = clamp((x - a) / (b - a), 0, 1);
+        return u * u * (3 - 2 * u);
+      }
+
+      function mixAt(t, on, off, dur) {
+        return smooth(on, on + dur, t) * (1 - smooth(off, off + dur, t));
+      }
+
+      function resize() {
+        W = hero.clientWidth;
+        H = hero.clientHeight;
+        DPR = Math.min(2, window.devicePixelRatio || 1);
+
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+
+        step = Math.max(5, W / 205);
+        rowStep = step * 2.05;
+        cols = Math.ceil(W / step);
+        rows = Math.ceil(H / rowStep);
+        R = step * 0.46;
+
+        fA.width = cols;
+        fA.height = rows;
+        fB.width = cols;
+        fB.height = rows;
+
+        seeds = new Float32Array(cols * rows);
+        for (let j = 0; j < rows; j++) {
+          const rowBias = 0.45 * hash(j * 3.1, 7.7);
+          for (let i = 0; i < cols; i++) {
+            seeds[j * cols + i] = 0.55 * hash(i, j) + rowBias;
+          }
+        }
+      }
+
+      function buildTiles(img) {
+        const sw = img.naturalWidth;
+        const sh = img.naturalHeight;
+
+        Object.keys(SRC).forEach((key) => {
+          const [fx, fy, fw, fh] = SRC[key];
+          const sx = fx * sw;
+          const sy = fy * sh;
+          const sWidth = fw * sw;
+          const sHeight = fh * sh;
+
+          const tw = 420;
+          const th = Math.max(1, Math.round(tw * (sHeight / sWidth)));
+          const off = document.createElement("canvas");
+          off.width = tw;
+          off.height = th;
+          const octx = off.getContext("2d");
+          octx.imageSmoothingEnabled = true;
+          octx.imageSmoothingQuality = "high";
+          octx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, tw, th);
+          tiles[key] = off;
+        });
+
+        ready = true;
+      }
+
+      function drawHandToField(fctx, tile, isLeft, a, hw, hh, cy) {
+        const ph = isLeft ? 0 : Math.PI;
+        const reach = (0.035 * Math.sin(a + ph) + 0.012 * Math.sin(2 * a + 1.3 + ph)) * W;
+        const scale = 1 + 0.07 * Math.sin(a + 0.9 + ph);
+        const rot = (isLeft ? 1 : -1) * 0.045 * Math.sin(a + 2.1 + ph);
+        const x = isLeft ? reach - W * 0.045 : W - hw + W * 0.045 - reach;
+        const pivotX = isLeft ? 0 : W;
+
+        fctx.save();
+        fctx.scale(cols / W, rows / H);
+        fctx.translate(pivotX, cy);
+        fctx.rotate(rot);
+        fctx.scale(scale, scale);
+        fctx.translate(-pivotX, -cy);
+        fctx.drawImage(tile, x, cy - hh / 2, hw, hh);
+        fctx.restore();
+      }
+
+      function render(rawTime) {
+        if (!cols || !rows) return;
+
+        let t = rawTime % LOOP;
+        if (t < 0) t += LOOP;
+
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+
+        if (!ready) return;
+
+        const isPortrait = H > W;
+        const hw = W * (isPortrait ? 0.66 : 0.53);
+        const hh = hw * (0.4 * 1520) / (0.47 * 2688);
+        const cy = H * (isPortrait ? 0.66 : 0.54);
+        const a = (2 * Math.PI * t) / LOOP;
+
+        ctxA.fillStyle = "#ffffff";
+        ctxA.fillRect(0, 0, cols, rows);
+        drawHandToField(ctxA, tiles.LA, true, a, hw, hh, cy);
+        drawHandToField(ctxA, tiles.RA, false, a, hw, hh, cy);
+
+        ctxB.fillStyle = "#ffffff";
+        ctxB.fillRect(0, 0, cols, rows);
+        drawHandToField(ctxB, tiles.LB, true, a, hw, hh, cy);
+        drawHandToField(ctxB, tiles.RB, false, a, hw, hh, cy);
+
+        const dataA = ctxA.getImageData(0, 0, cols, rows).data;
+        const dataB = ctxB.getImageData(0, 0, cols, rows).data;
+
+        const mL = mixAt(t, 6.2, 14.6, 1.6);
+        const mR = mixAt(t, 2.4, 10.4, 1.6);
+        const tick = Math.floor(t * 7);
+        const halfCols = cols / 2;
+        const qxScale = isPortrait ? 0.44 : 0.2;
+        const qyCenter = isPortrait ? 0.33 : 0.385;
+
+        ctx.fillStyle = "#0d0d0d";
+        ctx.beginPath();
+
+        for (let j = 0; j < rows; j++) {
+          const shift = hash(j, tick) > 0.965 ? Math.round((hash(tick, j) - 0.5) * 8) : 0;
+          const py = (j + 0.5) * rowStep;
+          const ey = (py / H - qyCenter) / 0.085;
+          const rowOffset = j * cols;
+
+          for (let i = 0; i < cols; i++) {
+            const idx = rowOffset + i;
+            const seed = seeds[idx];
+            const m = i < halfCols ? mL : mR;
+            const useB = seed < m;
+
+            const si = clamp(i - shift, 0, cols - 1);
+            const pIdx = (rowOffset + si) * 4;
+            const lum = (useB ? dataB[pIdx] : dataA[pIdx]) / 255;
+
+            let v = clamp((1 - lum - 0.16) / 0.42, 0, 1);
+            if (v <= 0) continue;
+
+            v *= 0.86 + 0.14 * Math.sin(t * 3.2 + seed * 40);
+
+            if (m > 0.001 && m < 0.999) {
+              const dist = Math.abs(seed - m);
+              if (dist < 0.12) {
+                v *= dist / 0.12;
+                if (hash(i + tick, j) <= 0.4) {
+                  v *= 0.3;
+                }
+              }
+            }
+
+            const cx = Math.abs((i + 0.5) / cols - 0.5);
+            v *= smooth(0.035, 0.11, cx);
+
+            const ex = cx / qxScale;
+            v *= smooth(0.85, 1.25, Math.hypot(ex, ey));
+
+            let level = 0;
+            for (let k = LEVELS.length - 1; k >= 1; k--) {
+              if (v >= LEVELS[k] - 0.13) {
+                level = LEVELS[k];
+                break;
+              }
+            }
+
+            if (level === 0) continue;
+
+            const r = level === 0.26 ? R * 0.38 : R * level;
+            const px = (i + 0.5) * step;
+            ctx.moveTo(px + r, py);
+            ctx.arc(px, py, r, 0, Math.PI * 2);
+          }
+        }
+
+        ctx.fill();
+      }
+
+      window.__render = render;
+
+      const sheet = new Image();
+      sheet.crossOrigin = "anonymous";
+      sheet.onload = function () {
+        buildTiles(sheet);
+      };
+      sheet.src = SHEET_URL;
+
+      resize();
+      window.addEventListener("resize", resize);
+
+      let t0 = null;
+      function frame(now) {
+        if (t0 === null) t0 = now;
+        render((now - t0) / 1000);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      const CONTACT_EMAIL = "Manvirsaniar058@gmail.com";
+      const form = document.getElementById("contactForm");
+      const status = document.getElementById("formStatus");
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, (ch) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[ch]);
+      }
+
+      if (form && status) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = form.name.value.trim();
+          const email = form.email.value.trim();
+          const service = form.service.value;
+          const message = form.message.value.trim();
+
+          if (!name || !email || !message) {
+            status.textContent = "Please fill in your name, email, and message.";
+            status.className = "form-status err";
+            return;
+          }
+
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            status.textContent = "Please enter a valid email address.";
+            status.className = "form-status err";
+            return;
+          }
+
+          const subject = encodeURIComponent("[Portfolio] " + service + " - " + name);
+          const body = encodeURIComponent(
+            "Name: " + name + "\nEmail: " + email + "\nInquiry Type: " + service + "\n\nMessage:\n" + message
+          );
+
+          status.innerHTML =
+            "Thanks, " +
+            escapeHtml(name) +
+            '! Your draft is ready: <a href="mailto:' +
+            CONTACT_EMAIL +
+            "?subject=" +
+            subject +
+            "&body=" +
+            body +
+            '" style="text-decoration:underline;">Open in Email App</a>';
+          status.className = "form-status ok";
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
