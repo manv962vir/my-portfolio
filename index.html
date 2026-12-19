@@ -196,7 +196,7 @@
       <a href="about.html" class="nav-link">About</a>
       <a href="projects.html" class="nav-link">Projects</a>
       <a href="contact.html" class="nav-link">Contact</a>
-      <a href="hire.html" class="nav-pill">Hire Me</a>
+      <a href="hire.html" class="nav-pill">Get Info</a>
     </nav>
 
     <div class="copy">
@@ -346,7 +346,7 @@
 
         <div class="hero-btn-row">
           <a href="contact.html" class="btn-outline">Open Contact &amp; Services &rarr;</a>
-          <a href="hire.html" class="btn-outline">Open Hire Form &rarr;</a>
+          <a href="hire.html" class="btn-outline">Get Info &rarr;</a>
         </div>
 
         <ul class="contact-list">
@@ -377,39 +377,16 @@
         </ul>
       </div>
 
-      <form class="contact-form" id="contactForm" novalidate>
-        <div class="field">
-          <label for="name">Your Name</label>
-          <input type="text" id="name" name="name" placeholder="Alex Morgan" required />
+      <div class="card" style="align-self:start;">
+        <span class="kicker" style="margin-bottom:0;">Direct Contact</span>
+        <h3>Reach out anytime.</h3>
+        <p>Connect directly via email, phone, WhatsApp, or view my personal details and resume on the Get Info page.</p>
+        <div class="hero-btn-row" style="margin-top:12px;">
+          <div class="cta"><a href="mailto:Manvirsaniar058@gmail.com">Email Manvir &nearr;</a></div>
+          <a href="https://wa.me/918195064609" target="_blank" rel="noopener noreferrer" class="btn-outline">WhatsApp &nearr;</a>
+          <a href="hire.html" class="btn-outline">Get Info &rarr;</a>
         </div>
-
-        <div class="field">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" name="email" placeholder="alex@example.com" required />
-        </div>
-
-        <div class="field">
-          <label for="service">Opportunity / Project Type</label>
-          <select id="service" name="service">
-            <option value="Entry-Level IT / Software Role">Entry-Level IT / Software Role</option>
-            <option value="Web Development (HTML/CSS/MERN)">Web Development (HTML/CSS/MERN)</option>
-            <option value="Data Handling / IT Operations">Data Handling / IT Operations</option>
-            <option value="Video Editing / Reels">Video Editing / Reels</option>
-            <option value="General Inquiry">General Inquiry</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="4" placeholder="Share role details, timeline, or project goals..." required></textarea>
-        </div>
-
-        <div class="cta form-submit">
-          <button type="submit">Send Message</button>
-        </div>
-
-        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-      </form>
+      </div>
     </div>
   </section>
 
@@ -421,7 +398,7 @@
         <a href="projects.html">Projects</a>
         <a href="contact.html">Contact</a>
         <a href="resume.html">Resume</a>
-        <a href="hire.html">Hire Me</a>
+        <a href="hire.html">Get Info</a>
       </div>
     </div>
   </footer>
@@ -675,60 +652,6 @@
 
       const yearEl = document.getElementById("year");
       if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-      const CONTACT_EMAIL = "Manvirsaniar058@gmail.com";
-      const form = document.getElementById("contactForm");
-      const status = document.getElementById("formStatus");
-
-      function escapeHtml(str) {
-        return str.replace(/[&<>"']/g, (ch) => ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;",
-        })[ch]);
-      }
-
-      if (form && status) {
-        form.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const name = form.name.value.trim();
-          const email = form.email.value.trim();
-          const service = form.service.value;
-          const message = form.message.value.trim();
-
-          if (!name || !email || !message) {
-            status.textContent = "Please fill in your name, email, and message.";
-            status.className = "form-status err";
-            return;
-          }
-
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            status.textContent = "Please enter a valid email address.";
-            status.className = "form-status err";
-            return;
-          }
-
-          const subject = encodeURIComponent("[Portfolio] " + service + " - " + name);
-          const body = encodeURIComponent(
-            "Name: " + name + "\nEmail: " + email + "\nInquiry Type: " + service + "\n\nMessage:\n" + message
-          );
-
-          status.innerHTML =
-            "Thanks, " +
-            escapeHtml(name) +
-            '! Your draft is ready: <a href="mailto:' +
-            CONTACT_EMAIL +
-            "?subject=" +
-            subject +
-            "&body=" +
-            body +
-            '" style="text-decoration:underline;">Open in Email App</a>';
-          status.className = "form-status ok";
-          form.reset();
-        });
-      }
     })();
   </script>
 </body>
